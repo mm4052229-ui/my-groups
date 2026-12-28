@@ -7,7 +7,6 @@
   <style>
     :root {
       --bg: #0f172a;
-      --surface: #1e293b;
       --card: #ffffff;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
@@ -21,164 +20,80 @@
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
     body {
       margin: 0;
-      background: linear-gradient(180deg, #0f172a 0%, #1e293b 220px, #f1f5f9 220px);
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 210px, #f1f5f9 210px);
       color: var(--text);
-      padding: 14px;
+      padding: 10px;
       min-height: 100vh;
     }
-    .container { max-width: 820px; margin: 0 auto; }
+    .container { max-width: 720px; margin: 0 auto; }
 
     .lock-screen {
-      position: fixed;
-      inset: 0;
+      position: fixed; inset: 0;
       background: radial-gradient(circle at top, #1d4ed8 0%, #0f172a 65%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 2000;
+      display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 2000;
     }
     .lock-box {
-      width: 100%;
-      max-width: 390px;
-      background: #ffffff;
-      border-radius: 18px;
-      padding: 24px 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
-      text-align: center;
+      width: 100%; max-width: 380px; background: #fff; border-radius: 16px;
+      padding: 22px 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); text-align: center;
     }
     .lock-icon {
-      width: 56px;
-      height: 56px;
-      margin: 0 auto 12px;
-      border-radius: 16px;
-      background: #eff6ff;
-      color: var(--primary);
-      display: grid;
-      place-items: center;
-      font-size: 1.6rem;
+      width: 52px; height: 52px; margin: 0 auto 10px; border-radius: 14px;
+      background: #eff6ff; color: var(--primary); display: grid; place-items: center; font-size: 1.5rem;
     }
-    .lock-box h2 { margin: 0 0 6px; font-size: 1.25rem; }
-    .lock-box p { margin: 0 0 16px; color: var(--muted); font-size: 0.9rem; }
+    .lock-box h2 { margin: 0 0 6px; font-size: 1.2rem; }
+    .lock-box p { margin: 0 0 14px; color: var(--muted); font-size: 0.88rem; }
     .lock-box input {
-      width: 100%;
-      padding: 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 1rem;
-      text-align: center;
-      letter-spacing: 3px;
-      margin-bottom: 10px;
+      width: 100%; padding: 11px; border: 1.5px solid var(--border); border-radius: 10px;
+      font-size: 1rem; text-align: center; letter-spacing: 3px; margin-bottom: 10px;
     }
-    .lock-error { color: var(--danger); font-size: 0.85rem; min-height: 20px; margin-bottom: 6px; font-weight: 600; }
+    .lock-error { color: var(--danger); font-size: 0.84rem; min-height: 18px; margin-bottom: 6px; font-weight: 700; }
 
     .hero {
       background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
-      color: #fff;
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      color: #fff; border-radius: 14px; padding: 14px 16px; margin-bottom: 10px;
       border: 1px solid rgba(255,255,255,0.12);
     }
-    .hero-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .hero h1 { margin: 0; font-size: 1.45rem; font-weight: 800; }
-    .hero-sub { margin: 4px 0 0; font-size: 0.85rem; color: #cbd5e1; }
-    .hero-actions { display: flex; gap: 7px; flex-wrap: wrap; }
-    .badges { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 14px; }
-    .badge {
-      font-size: 0.82rem;
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .hero h1 { margin: 0; font-size: 1.3rem; font-weight: 800; }
+    .hero-sub { margin: 2px 0 0; font-size: 0.8rem; color: #cbd5e1; }
+    .hero-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+    .badge { font-size: 0.78rem; background: rgba(255,255,255,0.14); color: #fff; padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+    .last-bar { margin-top: 8px; font-size: 0.78rem; color: #e2e8f0; }
 
     .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(15,23,42,0.05);
     }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
     input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.94rem;
-      background: #fff;
-      color: var(--text);
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 0.9rem; background: #fff; color: var(--text);
     }
-    textarea { resize: vertical; min-height: 56px; grid-column: 1 / -1; }
-    .actions-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-      align-items: center;
-    }
+    textarea { resize: vertical; min-height: 44px; grid-column: 1 / -1; }
+    .actions-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
+
     button, .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 9px 13px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: 0.15s;
+      border: none; border-radius: 8px; padding: 7px 11px; font-size: 0.84rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
     }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
     .btn-success { background: var(--success); color: #fff; }
     .btn-warning { background: #fef3c7; color: #92400e; }
     .btn-danger { background: #fee2e2; color: var(--danger); }
     .btn-light { background: #f1f5f9; color: var(--text); }
     .btn-glass { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
 
-    .toolbar {
-      display: grid;
-      grid-template-columns: 1fr auto auto auto;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .toolbar { display: grid; grid-template-columns: 1fr auto auto auto; gap: 6px; margin-bottom: 10px; }
     @media (max-width: 640px) {
-      .toolbar { grid-template-columns: 1fr 1fr; }
+      .toolbar { grid-template-columns: 1fr 1fr 1fr; }
       .toolbar input { grid-column: 1 / -1; }
     }
 
-    .groups-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .groups-stack { display: flex; flex-direction: column; gap: 8px; }
     .group-card {
-      border-radius: 14px;
-      padding: 15px;
-      border: 1px solid var(--border);
-      border-right: 6px solid var(--primary);
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
-      background: #ffffff;
+      border-radius: 11px; padding: 9px 11px; border: 1px solid rgba(0,0,0,0.08);
+      border-right: 5px solid var(--primary); display: flex; flex-direction: column; gap: 6px; background: #fff;
     }
     .cat-عام { background: #f8fafc; border-right-color: #475569; }
     .cat-بيع-وشراء { background: #eff6ff; border-right-color: #2563eb; }
@@ -186,94 +101,29 @@
     .cat-مجتمع { background: #f0fdf4; border-right-color: #16a34a; }
     .cat-عمل-ومتاجر { background: #fffbeb; border-right-color: #d97706; }
 
-    .group-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .group-title { margin: 0; font-size: 1.06rem; font-weight: 800; }
-    .tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .cat-tag {
-      font-size: 0.76rem;
-      background: rgba(255,255,255,0.85);
-      color: var(--text);
-      border: 1px solid rgba(0,0,0,0.08);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-    .status-tag {
-      font-size: 0.75rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-    .status-done { background: #dcfce7; color: #166534; }
-    .status-pending { background: #fef3c7; color: #92400e; }
+    .row-main { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .title-wrap { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+    .star-btn { background: transparent; padding: 2px 4px; font-size: 1rem; line-height: 1; }
+    .group-title { margin: 0; font-size: 0.96rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-pills { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .pill { font-size: 0.7rem; padding: 2px 7px; border-radius: 999px; font-weight: 700; background: rgba(255,255,255,0.85); border: 1px solid rgba(0,0,0,0.08); }
+    .pill-done { background: #dcfce7; color: #166534; border-color: transparent; }
+    .pill-count { background: #0f172a; color: #fff; border-color: transparent; }
+    .pill-warn { background: #fef3c7; color: #92400e; border-color: transparent; }
+    .pill-limit { background: #fee2e2; color: #991b1b; border-color: transparent; }
 
-    .group-url {
-      font-size: 0.8rem;
-      color: var(--muted);
-      direction: ltr;
-      text-align: right;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .group-note {
-      font-size: 0.84rem;
-      color: #334155;
-      background: rgba(255,255,255,0.75);
-      border-radius: 9px;
-      padding: 7px 10px;
-      border: 1px solid rgba(0,0,0,0.06);
-    }
-    .counter-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(255,255,255,0.85);
-      border: 1px solid rgba(0,0,0,0.08);
-      border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 0.86rem;
-      gap: 8px;
-    }
-    .counter-controls { display: flex; align-items: center; gap: 6px; }
-    .counter-controls button { padding: 4px 11px; font-size: 0.92rem; border-radius: 8px; }
-    .meta-time { font-size: 0.75rem; color: var(--muted); }
+    .row-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .row-actions button, .row-actions select { padding: 5px 8px; font-size: 0.78rem; border-radius: 7px; width: auto; }
+    .cnt-mini { display: inline-flex; align-items: center; gap: 3px; background: rgba(255,255,255,0.8); padding: 2px 5px; border-radius: 7px; border: 1px solid rgba(0,0,0,0.08); }
+    .cnt-mini button { padding: 2px 6px; font-size: 0.8rem; }
 
-    .card-buttons {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-      padding-top: 2px;
-    }
-    .card-buttons button { flex: 1; min-width: 110px; padding: 9px 10px; font-size: 0.85rem; }
+    .details-line { font-size: 0.76rem; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .compact-mode .details-line { display: none; }
 
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 28px 12px;
-      background: #fff;
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-    }
+    .empty { text-align: center; color: var(--muted); padding: 24px 10px; background: #fff; border: 1px dashed var(--border); border-radius: 12px; }
     .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      display: none;
-      z-index: 3000;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 0.86rem; display: none; z-index: 3000;
     }
   </style>
 </head>
@@ -283,7 +133,7 @@
     <div class="lock-box">
       <div class="lock-icon">🔐</div>
       <h2 id="lockTitle">جروبات مينا مكرم</h2>
-      <p id="lockDesc">أدخل رمز القفل للدخول إلى لوحة الجروبات</p>
+      <p id="lockDesc">أدخل رمز القفل للدخول</p>
       <input type="password" id="pinInput" inputmode="numeric" placeholder="••••" maxlength="12" onkeydown="if(event.key==='Enter') submitPin()" />
       <input type="password" id="pinConfirmInput" inputmode="numeric" placeholder="تأكيد الرمز" maxlength="12" style="display:none;" onkeydown="if(event.key==='Enter') submitPin()" />
       <div id="lockError" class="lock-error"></div>
@@ -296,24 +146,27 @@
       <div class="hero-top">
         <div>
           <h1>جروبات مينا مكرم</h1>
-          <div class="hero-sub">إدارة سريعة • عداد تلقائي • حماية برمز قفل</div>
+          <div class="hero-sub">دورة نشر • قوالب دعوة • حد أمان يومي • قفل PIN</div>
         </div>
         <div class="hero-actions">
-          <button class="btn-glass" onclick="changePinPrompt()">🔑 تغيير الرمز</button>
-          <button class="btn-glass" onclick="lockApp()">🔒 قفل الآن</button>
+          <button class="btn-success" onclick="openNextPending()">⏭️ الجروب التالي</button>
+          <button class="btn-glass" onclick="toggleCompact()">📐 عرض</button>
+          <button class="btn-glass" onclick="changePinPrompt()">🔑 الرمز</button>
+          <button class="btn-glass" onclick="lockApp()">🔒 قفل</button>
         </div>
       </div>
       <div class="badges">
         <span class="badge" id="countBadge">0 جروب</span>
-        <span class="badge" id="totalTodayBadge">إجمالي اليوم: 0</span>
+        <span class="badge" id="totalTodayBadge">اليوم: 0</span>
         <span class="badge" id="openedTodayBadge">تم فتحه: 0</span>
       </div>
+      <div class="last-bar" id="lastOpenedBar">آخر جروب تم فتحه: —</div>
     </header>
 
     <div class="panel">
       <div class="form-grid">
         <input type="text" id="groupName" placeholder="اسم الجروب" />
-        <input type="url" id="groupUrl" placeholder="رابط الجروب (https://facebook.com/groups/...)" />
+        <input type="url" id="groupUrl" placeholder="رابط الجروب" />
         <select id="groupCat">
           <option value="عام">عام (رمادي)</option>
           <option value="بيع وشراء">بيع وشراء (أزرق)</option>
@@ -321,56 +174,56 @@
           <option value="مجتمع">مجتمع (أخضر)</option>
           <option value="عمل ومتاجر">عمل ومتاجر (ذهبي)</option>
         </select>
-        <input type="text" id="groupNote" placeholder="ملاحظة سريعة (اختياري)" />
-        <textarea id="groupInvite" placeholder="رسالة دعوة جاهزة لهذا الجروب (اختياري)"></textarea>
+        <input type="number" id="groupLimit" min="1" max="50" value="3" placeholder="حد أمان اليوم" title="حد الأمان اليومي" />
+        <input type="text" id="groupNote" placeholder="ملاحظة (اختياري)" />
+        <textarea id="groupInvite" placeholder="رسالة دعوة مخصصة (اختياري - لو تركتها فارغة يستخدم القالب التلقائي)"></textarea>
       </div>
       <div class="actions-row">
-        <button class="btn-primary" id="saveBtn" onclick="addOrUpdateGroup()">➕ إضافة الجروب</button>
-        <button class="btn-light" id="cancelEditBtn" style="display:none;" onclick="cancelEdit()">إلغاء التعديل</button>
-        <button class="btn-warning" onclick="resetAllCounts()">🔄 تصفير عداد اليوم</button>
-        <button class="btn-light" onclick="exportData()">⬇️ تصدير</button>
-        <label class="btn btn-light" style="margin:0;">
-          ⬆️ استيراد
-          <input type="file" accept=".json" onchange="importData(event)" style="display:none;" />
-        </label>
+        <button class="btn-primary" id="saveBtn" onclick="addOrUpdateGroup()">➕ إضافة</button>
+        <button class="btn-light" id="cancelEditBtn" style="display:none;" onclick="cancelEdit()">إلغاء</button>
+        <button class="btn-warning" onclick="resetAllCounts()">🔄 تصفير اليوم</button>
+        <button class="btn-light" onclick="exportData()">⬇️</button>
+        <label class="btn btn-light" style="margin:0;">⬆️ <input type="file" accept=".json" onchange="importData(event)" style="display:none;" /></label>
       </div>
     </div>
 
     <div class="toolbar">
-      <input type="text" id="searchInput" placeholder="ابحث باسم الجروب أو الملاحظة..." oninput="renderGroups()" />
+      <input type="text" id="searchInput" placeholder="بحث..." oninput="renderGroups()" />
       <select id="filterCat" onchange="renderGroups()">
-        <option value="الكل">كل الألوان</option>
+        <option value="الكل">الألوان</option>
         <option value="عام">عام</option>
         <option value="بيع وشراء">بيع وشراء</option>
-        <option value="أخبار ومحليات">أخبار ومحليات</option>
+        <option value="أخبار ومحليات">أخبار</option>
         <option value="مجتمع">مجتمع</option>
-        <option value="عمل ومتاجر">عمل ومتاجر</option>
+        <option value="عمل ومتاجر">متاجر</option>
       </select>
       <select id="filterStatus" onchange="renderGroups()">
-        <option value="الكل">كل الحالات</option>
+        <option value="الكل">الحالة</option>
         <option value="pending">لم يُفتح</option>
         <option value="done">تم الفتح</option>
       </select>
       <select id="sortBy" onchange="renderGroups()">
-        <option value="newest">الأحدث</option>
+        <option value="smart">المفضلة أولاً</option>
         <option value="least_today">الأقل اليوم</option>
         <option value="name">أبجدياً</option>
       </select>
     </div>
 
-    <div id="groupsList" class="groups-stack"></div>
+    <div id="groupsList" class="groups-stack compact-mode"></div>
   </div>
 
   <div id="toast" class="toast"></div>
 
   <script>
     const PIN_KEY = 'mina_groups_pin_hash_v1';
-    const STORAGE_KEY = 'mina_groups_data_v2';
-    const LEGACY_KEY = 'saved_fb_groups_v1';
+    const STORAGE_KEY = 'mina_groups_data_v4';
+    const PREV_KEYS = ['mina_groups_data_v3', 'mina_groups_data_v2', 'saved_fb_groups_v1'];
 
     let pinMode = 'unlock';
     let groups = [];
     let editingId = null;
+    let compactMode = true;
+    let lastOpenedInfo = '';
 
     async function sha256(text) {
       const buf = new TextEncoder().encode(text);
@@ -381,93 +234,70 @@
     function initLock() {
       const savedHash = localStorage.getItem(PIN_KEY);
       const confirmEl = document.getElementById('pinConfirmInput');
-      const titleEl = document.getElementById('lockTitle');
-      const descEl = document.getElementById('lockDesc');
-      const btnEl = document.getElementById('lockBtn');
-      const errEl = document.getElementById('lockError');
-      errEl.textContent = '';
+      document.getElementById('lockError').textContent = '';
 
       if (!savedHash) {
         pinMode = 'setup';
-        titleEl.textContent = 'تعيين رمز قفل الصفحة';
-        descEl.textContent = 'اختر رمزاً سرياً (4 أرقام أو أكثر) لحماية جروبات مينا مكرم';
+        lockTitle.textContent = 'تعيين رمز قفل الصفحة';
+        lockDesc.textContent = 'اختر رمزاً (4 أرقام أو أكثر)';
         confirmEl.style.display = 'block';
-        btnEl.textContent = 'حفظ الرمز والدخول';
+        lockBtn.textContent = 'حفظ والدخول';
       } else {
         pinMode = 'unlock';
-        titleEl.textContent = 'جروبات مينا مكرم';
-        descEl.textContent = 'أدخل رمز القفل للدخول';
+        lockTitle.textContent = 'جروبات مينا مكرم';
+        lockDesc.textContent = 'أدخل رمز القفل';
         confirmEl.style.display = 'none';
-        btnEl.textContent = 'دخول';
+        lockBtn.textContent = 'دخول';
       }
-      document.getElementById('lockScreen').style.display = 'flex';
-      document.getElementById('appContent').style.display = 'none';
-      setTimeout(() => document.getElementById('pinInput').focus(), 100);
+      lockScreen.style.display = 'flex';
+      appContent.style.display = 'none';
+      setTimeout(() => pinInput.focus(), 100);
     }
 
     async function submitPin() {
-      const pin = document.getElementById('pinInput').value.trim();
-      const confirmPin = document.getElementById('pinConfirmInput').value.trim();
-      const errEl = document.getElementById('lockError');
-
-      if (pin.length < 4) {
-        errEl.textContent = 'الرمز يجب أن يكون 4 خانات على الأقل';
-        return;
-      }
-
+      const pin = pinInput.value.trim();
+      const confirmPin = pinConfirmInput.value.trim();
+      if (pin.length < 4) { lockError.textContent = '4 خانات على الأقل'; return; }
       const hash = await sha256(pin);
 
-      if (pinMode === 'setup') {
-        if (pin !== confirmPin) {
-          errEl.textContent = 'الرمزان غير متطابقين';
-          return;
-        }
+      if (pinMode === 'setup' || pinMode === 'change') {
+        if (pin !== confirmPin) { lockError.textContent = 'الرمزان غير متطابقين'; return; }
         localStorage.setItem(PIN_KEY, hash);
-        unlockSuccess();
-      } else if (pinMode === 'change') {
-        if (pin !== confirmPin) {
-          errEl.textContent = 'الرمزان غير متطابقين';
-          return;
-        }
-        localStorage.setItem(PIN_KEY, hash);
-        document.getElementById('pinInput').value = '';
-        document.getElementById('pinConfirmInput').value = '';
-        unlockSuccess('تم تغيير رمز القفل ✅');
+        pinInput.value = ''; pinConfirmInput.value = '';
+        unlockSuccess(pinMode === 'change' ? 'تم تغيير الرمز ✅' : '');
       } else {
-        const savedHash = localStorage.getItem(PIN_KEY);
-        if (hash !== savedHash) {
-          errEl.textContent = 'رمز القفل غير صحيح';
-          return;
-        }
-        document.getElementById('pinInput').value = '';
+        if (hash !== localStorage.getItem(PIN_KEY)) { lockError.textContent = 'رمز غير صحيح'; return; }
+        pinInput.value = '';
         unlockSuccess();
       }
     }
 
     function unlockSuccess(msg) {
-      document.getElementById('lockScreen').style.display = 'none';
-      document.getElementById('appContent').style.display = 'block';
+      lockScreen.style.display = 'none';
+      appContent.style.display = 'block';
       groups = loadGroups();
       renderGroups();
       if (msg) showToast(msg);
     }
 
-    function lockApp() {
-      document.getElementById('pinInput').value = '';
-      initLock();
-    }
+    function lockApp() { pinInput.value = ''; initLock(); }
 
     function changePinPrompt() {
       pinMode = 'change';
-      document.getElementById('lockTitle').textContent = 'تغيير رمز القفل';
-      document.getElementById('lockDesc').textContent = 'أدخل الرمز الجديد ثم أكده';
-      document.getElementById('pinInput').value = '';
-      document.getElementById('pinConfirmInput').value = '';
-      document.getElementById('pinConfirmInput').style.display = 'block';
-      document.getElementById('lockError').textContent = '';
-      document.getElementById('lockBtn').textContent = 'حفظ الرمز الجديد';
-      document.getElementById('lockScreen').style.display = 'flex';
-      document.getElementById('appContent').style.display = 'none';
+      lockTitle.textContent = 'تغيير رمز القفل';
+      lockDesc.textContent = 'أدخل الرمز الجديد وأكده';
+      pinInput.value = ''; pinConfirmInput.value = '';
+      pinConfirmInput.style.display = 'block';
+      lockError.textContent = '';
+      lockBtn.textContent = 'حفظ الرمز';
+      lockScreen.style.display = 'flex';
+      appContent.style.display = 'none';
+    }
+
+    function toggleCompact() {
+      compactMode = !compactMode;
+      groupsList.classList.toggle('compact-mode', compactMode);
+      showToast(compactMode ? 'عرض مضغوط' : 'عرض تفصيلي');
     }
 
     function todayKey() {
@@ -476,227 +306,190 @@
     }
 
     function loadGroups() {
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY) || '[]';
+      let raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        for (const k of PREV_KEYS) {
+          const v = localStorage.getItem(k);
+          if (v) { raw = v; break; }
+        }
+      }
       try {
-        const arr = JSON.parse(raw);
+        const arr = JSON.parse(raw || '[]');
         if (!Array.isArray(arr)) return [];
         const today = todayKey();
         return arr.map(g => ({
           id: g.id || Date.now() + Math.random(),
-          name: g.name || '',
-          url: g.url || '',
-          cat: g.cat || 'عام',
-          note: g.note || '',
-          invite: g.invite || '',
+          name: g.name || '', url: g.url || '', cat: g.cat || 'عام',
+          limit: Math.max(1, Number(g.limit) || 3),
+          note: g.note || '', invite: g.invite || '', fav: !!g.fav,
           count: g.countDate === today ? (g.count || 0) : 0,
-          countDate: today,
-          lastOpened: g.lastOpened || ''
+          countDate: today, lastOpened: g.lastOpened || ''
         }));
-      } catch {
-        return [];
-      }
+      } catch { return []; }
     }
 
     function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.style.display = 'block';
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.style.display = 'none', 2200);
+      toast.textContent = msg; toast.style.display = 'block';
+      clearTimeout(window._t); window._t = setTimeout(() => toast.style.display = 'none', 1900);
     }
 
-    function save() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(groups));
-      renderGroups();
-    }
+    function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(groups)); renderGroups(); }
 
     function normalizeUrl(url) {
       url = url.trim();
-      if (!url) return '';
-      if (!/^https?:\/\//i.test(url)) return 'https://' + url;
-      return url;
+      return !url ? '' : (/^https?:\/\//i.test(url) ? url : 'https://' + url);
     }
 
     function addOrUpdateGroup() {
-      const name = document.getElementById('groupName').value.trim();
-      const url = normalizeUrl(document.getElementById('groupUrl').value);
-      const cat = document.getElementById('groupCat').value;
-      const note = document.getElementById('groupNote').value.trim();
-      const invite = document.getElementById('groupInvite').value.trim();
-
-      if (!name || !url) {
-        showToast('اكتب اسم الجروب والرابط الأول');
-        return;
-      }
+      const name = groupName.value.trim();
+      const url = normalizeUrl(groupUrl.value);
+      const cat = groupCat.value;
+      const limit = Math.max(1, Number(groupLimit.value) || 3);
+      const note = groupNote.value.trim();
+      const invite = groupInvite.value.trim();
+      if (!name || !url) { showToast('اكتب الاسم والرابط'); return; }
 
       if (editingId !== null) {
-        const idx = groups.findIndex(g => g.id === editingId);
-        if (idx !== -1) groups[idx] = { ...groups[idx], name, url, cat, note, invite };
-        cancelEdit();
-        save();
-        showToast('تم تعديل الجروب ✅');
-        return;
+        const i = groups.findIndex(g => g.id === editingId);
+        if (i !== -1) groups[i] = { ...groups[i], name, url, cat, limit, note, invite };
+        cancelEdit(); save(); showToast('تم التعديل ✅'); return;
       }
-
-      groups.unshift({ id: Date.now(), name, url, cat, note, invite, count: 0, countDate: todayKey(), lastOpened: '' });
-      clearForm();
-      save();
-      showToast('تمت إضافة الجروب ✅');
+      groups.unshift({ id: Date.now(), name, url, cat, limit, note, invite, fav: false, count: 0, countDate: todayKey(), lastOpened: '' });
+      cancelEdit(); save(); showToast('تمت الإضافة ✅');
     }
 
     function editGroup(id) {
-      const g = groups.find(item => item.id === id);
-      if (!g) return;
+      const g = groups.find(x => x.id === id); if (!g) return;
       editingId = id;
-      document.getElementById('groupName').value = g.name;
-      document.getElementById('groupUrl').value = g.url;
-      document.getElementById('groupCat').value = g.cat;
-      document.getElementById('groupNote').value = g.note || '';
-      document.getElementById('groupInvite').value = g.invite || '';
-      document.getElementById('saveBtn').textContent = '💾 حفظ التعديل';
-      document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+      groupName.value = g.name; groupUrl.value = g.url; groupCat.value = g.cat;
+      groupLimit.value = g.limit || 3; groupNote.value = g.note || ''; groupInvite.value = g.invite || '';
+      saveBtn.textContent = '💾 حفظ'; cancelEditBtn.style.display = 'inline-flex';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function cancelEdit() {
-      editingId = null;
-      clearForm();
-      document.getElementById('saveBtn').textContent = '➕ إضافة الجروب';
-      document.getElementById('cancelEditBtn').style.display = 'none';
+      editingId = null; groupName.value = ''; groupUrl.value = ''; groupLimit.value = '3'; groupNote.value = ''; groupInvite.value = '';
+      saveBtn.textContent = '➕ إضافة'; cancelEditBtn.style.display = 'none';
     }
 
-    function clearForm() {
-      document.getElementById('groupName').value = '';
-      document.getElementById('groupUrl').value = '';
-      document.getElementById('groupNote').value = '';
-      document.getElementById('groupInvite').value = '';
-    }
+    function toggleFav(id) { const g = groups.find(x => x.id === id); if (g) { g.fav = !g.fav; save(); } }
 
     function openGroupAutoCount(id) {
-      const g = groups.find(item => item.id === id);
-      if (!g) return;
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-      g.countDate = todayKey();
-      g.count = (g.count || 0) + 1;
-      g.lastOpened = `${todayKey()} • ${timeStr}`;
-      save();
-      window.open(g.url, '_blank', 'noopener');
-      showToast(`تم الفتح — العداد الآن: ${g.count}`);
+      const g = groups.find(x => x.id === id); if (!g) return;
+      const now = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+      g.countDate = todayKey(); g.count = (g.count || 0) + 1; g.lastOpened = `${todayKey()} • ${now}`;
+      lastOpenedInfo = `${g.name} (${now})`;
+      save(); window.open(g.url, '_blank', 'noopener');
+      showToast(g.count >= (g.limit || 3) ? `⚠️ وصلت للحد اليومي في ${g.name}` : `العداد: ${g.count}`);
     }
 
-    function changeCount(id, delta) {
-      const g = groups.find(item => item.id === id);
-      if (!g) return;
-      g.countDate = todayKey();
-      g.count = Math.max(0, (g.count || 0) + delta);
-      save();
+    function openNextPending() {
+      const today = todayKey();
+      const candidates = groups
+        .filter(g => !(g.countDate === today && (g.count || 0) > 0))
+        .sort((a, b) => (b.fav ? 1 : 0) - (a.fav ? 1 : 0));
+      if (!candidates.length) { showToast('تم فتح كل الجروبات اليوم ✅'); return; }
+      openGroupAutoCount(candidates[0].id);
+    }
+
+    function changeCount(id, d) {
+      const g = groups.find(x => x.id === id); if (!g) return;
+      g.countDate = todayKey(); g.count = Math.max(0, (g.count || 0) + d); save();
     }
 
     function resetAllCounts() {
-      if (!groups.length || !confirm('تصفير عداد اليوم لكل الجروبات؟')) return;
+      if (!groups.length || !confirm('تصفير عداد اليوم؟')) return;
       const today = todayKey();
-      groups = groups.map(g => ({ ...g, count: 0, countDate: today }));
-      save();
-      showToast('تم تصفير العدادات');
+      groups = groups.map(g => ({ ...g, count: 0, countDate: today })); save(); showToast('تم التصفير');
     }
 
     function deleteGroup(id) {
-      if (!confirm('حذف هذا الجروب؟')) return;
+      if (!confirm('حذف الجروب؟')) return;
       if (editingId === id) cancelEdit();
-      groups = groups.filter(g => g.id !== id);
-      save();
-      showToast('تم الحذف');
+      groups = groups.filter(g => g.id !== id); save(); showToast('تم الحذف');
     }
 
-    function copyText(text, msg) {
-      navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => prompt('انسخ يدوياً:', text));
+    function copyText(txt, msg) { navigator.clipboard.writeText(txt).then(() => showToast(msg)).catch(() => prompt('انسخ:', txt)); }
+
+    function copyTemplate(id, mode) {
+      const g = groups.find(x => x.id === id); if (!g) return;
+      let txt = '';
+      if (mode === 'custom' && g.invite) txt = g.invite;
+      else if (mode === 'market') txt = `عروض ومتابعة مميزة في جروب "${g.name}":\n${g.url}`;
+      else if (mode === 'news') txt = `تابعوا آخر الأخبار والتنبيهات في جروب "${g.name}":\n${g.url}`;
+      else txt = `يسعدنا انضمامكم لجروب "${g.name}":\n${g.url}`;
+      copyText(txt, 'تم نسخ الدعوة 📋');
     }
 
-    function copyInvite(id) {
-      const g = groups.find(item => item.id === id);
-      if (!g) return;
-      copyText(g.invite || `انضم إلينا في جروب "${g.name}":\n${g.url}`, 'تم نسخ الدعوة 📋');
-    }
-
-    function copyUrl(id) {
-      const g = groups.find(item => item.id === id);
-      if (!g) return;
-      copyText(g.url, 'تم نسخ الرابط 🔗');
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, s => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[s]));
-    }
-
-    function catClass(cat) {
-      return 'cat-' + String(cat || 'عام').replace(/\s+/g, '-');
-    }
+    function copyUrl(id) { const g = groups.find(x => x.id === id); if (g) copyText(g.url, 'تم نسخ الرابط 🔗'); }
+    const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 
     function renderGroups() {
-      const listEl = document.getElementById('groupsList');
-      const search = document.getElementById('searchInput').value.trim().toLowerCase();
-      const filterCat = document.getElementById('filterCat').value;
-      const filterStatus = document.getElementById('filterStatus').value;
-      const sortBy = document.getElementById('sortBy').value;
+      const q = searchInput.value.trim().toLowerCase();
+      const cat = filterCat.value;
+      const st = filterStatus.value;
+      const sort = sortBy.value;
       const today = todayKey();
 
-      let filtered = groups.filter(g => {
-        const matchText = g.name.toLowerCase().includes(search) || (g.note || '').toLowerCase().includes(search);
-        const matchCat = filterCat === 'الكل' || g.cat === filterCat;
-        const doneToday = g.countDate === today && (g.count || 0) > 0;
-        const matchStatus = filterStatus === 'الكل' || (filterStatus === 'done' && doneToday) || (filterStatus === 'pending' && !doneToday);
-        return matchText && matchCat && matchStatus;
+      let list = groups.filter(g => {
+        const okText = g.name.toLowerCase().includes(q) || (g.note || '').toLowerCase().includes(q);
+        const okCat = cat === 'الكل' || g.cat === cat;
+        const done = g.countDate === today && (g.count || 0) > 0;
+        const okSt = st === 'الكل' || (st === 'done' && done) || (st === 'pending' && !done);
+        return okText && okCat && okSt;
       });
 
-      if (sortBy === 'least_today') filtered.sort((a, b) => (a.count || 0) - (b.count || 0));
-      else if (sortBy === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+      if (sort === 'least_today') list.sort((a,b) => (a.count||0) - (b.count||0));
+      else if (sort === 'name') list.sort((a,b) => a.name.localeCompare(b.name, 'ar'));
+      else list.sort((a,b) => (b.fav?1:0) - (a.fav?1:0));
 
-      const totalToday = groups.reduce((sum, g) => sum + (g.countDate === today ? (g.count || 0) : 0), 0);
-      const openedToday = groups.filter(g => g.countDate === today && (g.count || 0) > 0).length;
+      const totalToday = groups.reduce((s,g) => s + (g.countDate===today ? (g.count||0) : 0), 0);
+      const openedToday = groups.filter(g => g.countDate===today && (g.count||0)>0).length;
+      countBadge.textContent = `${groups.length} جروب`;
+      totalTodayBadge.textContent = `اليوم: ${totalToday}`;
+      openedTodayBadge.textContent = `تم فتحه: ${openedToday}`;
+      lastOpenedBar.textContent = `آخر جروب تم فتحه: ${lastOpenedInfo || '—'}`;
 
-      document.getElementById('countBadge').textContent = `${groups.length} جروب`;
-      document.getElementById('totalTodayBadge').textContent = `إجمالي اليوم: ${totalToday}`;
-      document.getElementById('openedTodayBadge').textContent = `تم فتحه: ${openedToday}`;
+      if (!list.length) { groupsList.innerHTML = `<div class="empty">لا توجد جروبات مطابقة.</div>`; return; }
 
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="empty">لا توجد جروبات مطابقة حالياً.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = filtered.map(g => {
-        const doneToday = g.countDate === today && (g.count || 0) > 0;
+      groupsList.innerHTML = list.map(g => {
+        const cnt = g.count || 0;
+        const lim = g.limit || 3;
+        const done = g.countDate === today && cnt > 0;
+        const catCls = 'cat-' + String(g.cat || 'عام').replace(/\s+/g, '-');
+        const cntCls = cnt >= lim ? 'pill-limit' : (cnt === lim - 1 ? 'pill-warn' : 'pill-count');
         return `
-          <div class="group-card ${catClass(g.cat)}">
-            <div class="group-top">
-              <h3 class="group-title">${escapeHtml(g.name)}</h3>
-              <div class="tags">
-                <span class="status-tag ${doneToday ? 'status-done' : 'status-pending'}">
-                  ${doneToday ? 'تم الفتح اليوم' : 'لم يُفتح'}
-                </span>
-                <span class="cat-tag">${escapeHtml(g.cat)}</span>
+          <div class="group-card ${catCls}">
+            <div class="row-main">
+              <div class="title-wrap">
+                <button class="star-btn" onclick="toggleFav(${g.id})" title="مفضلة">${g.fav ? '⭐' : '☆'}</button>
+                <h3 class="group-title">${esc(g.name)}</h3>
+              </div>
+              <div class="mini-pills">
+                <span class="pill ${done ? 'pill-done' : ''}">${done ? 'تم' : 'جديد'}</span>
+                <span class="pill">${esc(g.cat)}</span>
+                <span class="pill ${cntCls}">${cnt}/${lim}</span>
               </div>
             </div>
-            <div class="group-url" title="${escapeHtml(g.url)}">${escapeHtml(g.url)}</div>
-            ${g.note ? `<div class="group-note">📝 ${escapeHtml(g.note)}</div>` : ''}
-            <div class="counter-row">
-              <div>
-                <strong>العداد: ${g.count || 0}</strong>
-                ${g.lastOpened ? `<div class="meta-time">آخر فتح: ${escapeHtml(g.lastOpened)}</div>` : ''}
+            <div class="row-actions">
+              <button class="btn-primary" onclick="openGroupAutoCount(${g.id})">🚀 فتح</button>
+              <select onchange="if(this.value){ copyTemplate(${g.id}, this.value); this.value=''; }" title="قوالب الدعوة">
+                <option value="">قالب دعوة</option>
+                <option value="custom">مخصص / افتراضي</option>
+                <option value="market">بيع وشراء</option>
+                <option value="news">أخبار</option>
+              </select>
+              <div class="cnt-mini">
+                <button class="btn-light" onclick="changeCount(${g.id},-1)">-</button>
+                <button class="btn-light" onclick="changeCount(${g.id},1)">+</button>
               </div>
-              <div class="counter-controls">
-                <button class="btn-light" onclick="changeCount(${g.id}, -1)">-</button>
-                <button class="btn-primary" onclick="changeCount(${g.id}, 1)">+</button>
-              </div>
+              <button class="btn-light" onclick="copyUrl(${g.id})" title="نسخ الرابط">🔗</button>
+              <button class="btn-light" onclick="editGroup(${g.id})" title="تعديل">✏️</button>
+              <button class="btn-danger" onclick="deleteGroup(${g.id})" title="حذف">🗑️</button>
             </div>
-            <div class="card-buttons">
-              <button class="btn-primary" onclick="openGroupAutoCount(${g.id})">🚀 فتح وزيادة</button>
-              <button class="btn-success" onclick="copyInvite(${g.id})">نسخ دعوة</button>
-              <button class="btn-light" style="flex:0 0 auto;" onclick="copyUrl(${g.id})" title="نسخ الرابط">🔗</button>
-              <button class="btn-light" style="flex:0 0 auto;" onclick="editGroup(${g.id})" title="تعديل">✏️</button>
-              <button class="btn-danger" style="flex:0 0 auto;" onclick="deleteGroup(${g.id})" title="حذف">🗑️</button>
+            <div class="details-line">
+              <span>${esc(g.url)}</span>
+              <span>${g.note ? '📝 ' + esc(g.note) : ''} ${g.lastOpened ? '• ' + esc(g.lastOpened) : ''}</span>
             </div>
           </div>
         `;
@@ -704,30 +497,25 @@
     }
 
     function exportData() {
-      const blob = new Blob([JSON.stringify(groups, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'mina-makram-groups.json';
-      a.click();
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(groups, null, 2)], { type: 'application/json' }));
+      a.download = 'mina-makram-groups.json'; a.click();
     }
 
-    function importData(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
+    function importData(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
         try {
-          const data = JSON.parse(e.target.result);
-          if (Array.isArray(data)) {
+          const d = JSON.parse(ev.target.result);
+          if (Array.isArray(d)) {
             const today = todayKey();
-            groups = data.map(g => ({ ...g, count: g.countDate === today ? (g.count || 0) : 0, countDate: today }));
-            save();
-            showToast('تم الاستيراد بنجاح ✅');
-          } else showToast('ملف غير صالح');
-        } catch { showToast('تعذر قراءة الملف'); }
+            groups = d.map(g => ({ ...g, fav: !!g.fav, limit: Math.max(1, Number(g.limit)||3), count: g.countDate===today ? (g.count||0) : 0, countDate: today }));
+            save(); showToast('تم الاستيراد ✅');
+          }
+        } catch { showToast('ملف غير صالح'); }
       };
-      reader.readAsText(file);
-      event.target.value = '';
+      r.readAsText(f); e.target.value = '';
     }
 
     initLock();

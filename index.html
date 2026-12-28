@@ -28,7 +28,6 @@
     }
     .container { max-width: 820px; margin: 0 auto; }
 
-    /* Lock Screen */
     .lock-screen {
       position: fixed;
       inset: 0;
@@ -73,7 +72,6 @@
     }
     .lock-error { color: var(--danger); font-size: 0.85rem; min-height: 20px; margin-bottom: 6px; font-weight: 600; }
 
-    /* Header */
     .hero {
       background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
       color: #fff;
@@ -90,7 +88,7 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .hero h1 { margin: 0; font-size: 1.45rem; font-weight: 800; letter-spacing: -0.2px; }
+    .hero h1 { margin: 0; font-size: 1.45rem; font-weight: 800; }
     .hero-sub { margin: 4px 0 0; font-size: 0.85rem; color: #cbd5e1; }
     .hero-actions { display: flex; gap: 7px; flex-wrap: wrap; }
     .badges { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 14px; }
@@ -166,7 +164,6 @@
       .toolbar input { grid-column: 1 / -1; }
     }
 
-    /* Stacked colored cards */
     .groups-stack {
       display: flex;
       flex-direction: column;
@@ -185,4 +182,555 @@
     }
     .cat-عام { background: #f8fafc; border-right-color: #475569; }
     .cat-بيع-وشراء { background: #eff6ff; border-right-color: #2563eb; }
-    .cat-أخبار-ومح
+    .cat-أخبار-ومحليات { background: #fef2f2; border-right-color: #dc2626; }
+    .cat-مجتمع { background: #f0fdf4; border-right-color: #16a34a; }
+    .cat-عمل-ومتاجر { background: #fffbeb; border-right-color: #d97706; }
+
+    .group-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .group-title { margin: 0; font-size: 1.06rem; font-weight: 800; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .cat-tag {
+      font-size: 0.76rem;
+      background: rgba(255,255,255,0.85);
+      color: var(--text);
+      border: 1px solid rgba(0,0,0,0.08);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .status-tag {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .status-done { background: #dcfce7; color: #166534; }
+    .status-pending { background: #fef3c7; color: #92400e; }
+
+    .group-url {
+      font-size: 0.8rem;
+      color: var(--muted);
+      direction: ltr;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .group-note {
+      font-size: 0.84rem;
+      color: #334155;
+      background: rgba(255,255,255,0.75);
+      border-radius: 9px;
+      padding: 7px 10px;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    .counter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.86rem;
+      gap: 8px;
+    }
+    .counter-controls { display: flex; align-items: center; gap: 6px; }
+    .counter-controls button { padding: 4px 11px; font-size: 0.92rem; border-radius: 8px; }
+    .meta-time { font-size: 0.75rem; color: var(--muted); }
+
+    .card-buttons {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+    }
+    .card-buttons button { flex: 1; min-width: 110px; padding: 9px 10px; font-size: 0.85rem; }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 12px;
+      background: #fff;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      display: none;
+      z-index: 3000;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-box">
+      <div class="lock-icon">🔐</div>
+      <h2 id="lockTitle">جروبات مينا مكرم</h2>
+      <p id="lockDesc">أدخل رمز القفل للدخول إلى لوحة الجروبات</p>
+      <input type="password" id="pinInput" inputmode="numeric" placeholder="••••" maxlength="12" onkeydown="if(event.key==='Enter') submitPin()" />
+      <input type="password" id="pinConfirmInput" inputmode="numeric" placeholder="تأكيد الرمز" maxlength="12" style="display:none;" onkeydown="if(event.key==='Enter') submitPin()" />
+      <div id="lockError" class="lock-error"></div>
+      <button class="btn-primary" style="width:100%;" id="lockBtn" onclick="submitPin()">دخول</button>
+    </div>
+  </div>
+
+  <div class="container" id="appContent" style="display:none;">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>جروبات مينا مكرم</h1>
+          <div class="hero-sub">إدارة سريعة • عداد تلقائي • حماية برمز قفل</div>
+        </div>
+        <div class="hero-actions">
+          <button class="btn-glass" onclick="changePinPrompt()">🔑 تغيير الرمز</button>
+          <button class="btn-glass" onclick="lockApp()">🔒 قفل الآن</button>
+        </div>
+      </div>
+      <div class="badges">
+        <span class="badge" id="countBadge">0 جروب</span>
+        <span class="badge" id="totalTodayBadge">إجمالي اليوم: 0</span>
+        <span class="badge" id="openedTodayBadge">تم فتحه: 0</span>
+      </div>
+    </header>
+
+    <div class="panel">
+      <div class="form-grid">
+        <input type="text" id="groupName" placeholder="اسم الجروب" />
+        <input type="url" id="groupUrl" placeholder="رابط الجروب (https://facebook.com/groups/...)" />
+        <select id="groupCat">
+          <option value="عام">عام (رمادي)</option>
+          <option value="بيع وشراء">بيع وشراء (أزرق)</option>
+          <option value="أخبار ومحليات">أخبار ومحليات (أحمر)</option>
+          <option value="مجتمع">مجتمع (أخضر)</option>
+          <option value="عمل ومتاجر">عمل ومتاجر (ذهبي)</option>
+        </select>
+        <input type="text" id="groupNote" placeholder="ملاحظة سريعة (اختياري)" />
+        <textarea id="groupInvite" placeholder="رسالة دعوة جاهزة لهذا الجروب (اختياري)"></textarea>
+      </div>
+      <div class="actions-row">
+        <button class="btn-primary" id="saveBtn" onclick="addOrUpdateGroup()">➕ إضافة الجروب</button>
+        <button class="btn-light" id="cancelEditBtn" style="display:none;" onclick="cancelEdit()">إلغاء التعديل</button>
+        <button class="btn-warning" onclick="resetAllCounts()">🔄 تصفير عداد اليوم</button>
+        <button class="btn-light" onclick="exportData()">⬇️ تصدير</button>
+        <label class="btn btn-light" style="margin:0;">
+          ⬆️ استيراد
+          <input type="file" accept=".json" onchange="importData(event)" style="display:none;" />
+        </label>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" id="searchInput" placeholder="ابحث باسم الجروب أو الملاحظة..." oninput="renderGroups()" />
+      <select id="filterCat" onchange="renderGroups()">
+        <option value="الكل">كل الألوان</option>
+        <option value="عام">عام</option>
+        <option value="بيع وشراء">بيع وشراء</option>
+        <option value="أخبار ومحليات">أخبار ومحليات</option>
+        <option value="مجتمع">مجتمع</option>
+        <option value="عمل ومتاجر">عمل ومتاجر</option>
+      </select>
+      <select id="filterStatus" onchange="renderGroups()">
+        <option value="الكل">كل الحالات</option>
+        <option value="pending">لم يُفتح</option>
+        <option value="done">تم الفتح</option>
+      </select>
+      <select id="sortBy" onchange="renderGroups()">
+        <option value="newest">الأحدث</option>
+        <option value="least_today">الأقل اليوم</option>
+        <option value="name">أبجدياً</option>
+      </select>
+    </div>
+
+    <div id="groupsList" class="groups-stack"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const PIN_KEY = 'mina_groups_pin_hash_v1';
+    const STORAGE_KEY = 'mina_groups_data_v2';
+    const LEGACY_KEY = 'saved_fb_groups_v1';
+
+    let pinMode = 'unlock';
+    let groups = [];
+    let editingId = null;
+
+    async function sha256(text) {
+      const buf = new TextEncoder().encode(text);
+      const hash = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function initLock() {
+      const savedHash = localStorage.getItem(PIN_KEY);
+      const confirmEl = document.getElementById('pinConfirmInput');
+      const titleEl = document.getElementById('lockTitle');
+      const descEl = document.getElementById('lockDesc');
+      const btnEl = document.getElementById('lockBtn');
+      const errEl = document.getElementById('lockError');
+      errEl.textContent = '';
+
+      if (!savedHash) {
+        pinMode = 'setup';
+        titleEl.textContent = 'تعيين رمز قفل الصفحة';
+        descEl.textContent = 'اختر رمزاً سرياً (4 أرقام أو أكثر) لحماية جروبات مينا مكرم';
+        confirmEl.style.display = 'block';
+        btnEl.textContent = 'حفظ الرمز والدخول';
+      } else {
+        pinMode = 'unlock';
+        titleEl.textContent = 'جروبات مينا مكرم';
+        descEl.textContent = 'أدخل رمز القفل للدخول';
+        confirmEl.style.display = 'none';
+        btnEl.textContent = 'دخول';
+      }
+      document.getElementById('lockScreen').style.display = 'flex';
+      document.getElementById('appContent').style.display = 'none';
+      setTimeout(() => document.getElementById('pinInput').focus(), 100);
+    }
+
+    async function submitPin() {
+      const pin = document.getElementById('pinInput').value.trim();
+      const confirmPin = document.getElementById('pinConfirmInput').value.trim();
+      const errEl = document.getElementById('lockError');
+
+      if (pin.length < 4) {
+        errEl.textContent = 'الرمز يجب أن يكون 4 خانات على الأقل';
+        return;
+      }
+
+      const hash = await sha256(pin);
+
+      if (pinMode === 'setup') {
+        if (pin !== confirmPin) {
+          errEl.textContent = 'الرمزان غير متطابقين';
+          return;
+        }
+        localStorage.setItem(PIN_KEY, hash);
+        unlockSuccess();
+      } else if (pinMode === 'change') {
+        if (pin !== confirmPin) {
+          errEl.textContent = 'الرمزان غير متطابقين';
+          return;
+        }
+        localStorage.setItem(PIN_KEY, hash);
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinConfirmInput').value = '';
+        unlockSuccess('تم تغيير رمز القفل ✅');
+      } else {
+        const savedHash = localStorage.getItem(PIN_KEY);
+        if (hash !== savedHash) {
+          errEl.textContent = 'رمز القفل غير صحيح';
+          return;
+        }
+        document.getElementById('pinInput').value = '';
+        unlockSuccess();
+      }
+    }
+
+    function unlockSuccess(msg) {
+      document.getElementById('lockScreen').style.display = 'none';
+      document.getElementById('appContent').style.display = 'block';
+      groups = loadGroups();
+      renderGroups();
+      if (msg) showToast(msg);
+    }
+
+    function lockApp() {
+      document.getElementById('pinInput').value = '';
+      initLock();
+    }
+
+    function changePinPrompt() {
+      pinMode = 'change';
+      document.getElementById('lockTitle').textContent = 'تغيير رمز القفل';
+      document.getElementById('lockDesc').textContent = 'أدخل الرمز الجديد ثم أكده';
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinConfirmInput').value = '';
+      document.getElementById('pinConfirmInput').style.display = 'block';
+      document.getElementById('lockError').textContent = '';
+      document.getElementById('lockBtn').textContent = 'حفظ الرمز الجديد';
+      document.getElementById('lockScreen').style.display = 'flex';
+      document.getElementById('appContent').style.display = 'none';
+    }
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function loadGroups() {
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY) || '[]';
+      try {
+        const arr = JSON.parse(raw);
+        if (!Array.isArray(arr)) return [];
+        const today = todayKey();
+        return arr.map(g => ({
+          id: g.id || Date.now() + Math.random(),
+          name: g.name || '',
+          url: g.url || '',
+          cat: g.cat || 'عام',
+          note: g.note || '',
+          invite: g.invite || '',
+          count: g.countDate === today ? (g.count || 0) : 0,
+          countDate: today,
+          lastOpened: g.lastOpened || ''
+        }));
+      } catch {
+        return [];
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.style.display = 'none', 2200);
+    }
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(groups));
+      renderGroups();
+    }
+
+    function normalizeUrl(url) {
+      url = url.trim();
+      if (!url) return '';
+      if (!/^https?:\/\//i.test(url)) return 'https://' + url;
+      return url;
+    }
+
+    function addOrUpdateGroup() {
+      const name = document.getElementById('groupName').value.trim();
+      const url = normalizeUrl(document.getElementById('groupUrl').value);
+      const cat = document.getElementById('groupCat').value;
+      const note = document.getElementById('groupNote').value.trim();
+      const invite = document.getElementById('groupInvite').value.trim();
+
+      if (!name || !url) {
+        showToast('اكتب اسم الجروب والرابط الأول');
+        return;
+      }
+
+      if (editingId !== null) {
+        const idx = groups.findIndex(g => g.id === editingId);
+        if (idx !== -1) groups[idx] = { ...groups[idx], name, url, cat, note, invite };
+        cancelEdit();
+        save();
+        showToast('تم تعديل الجروب ✅');
+        return;
+      }
+
+      groups.unshift({ id: Date.now(), name, url, cat, note, invite, count: 0, countDate: todayKey(), lastOpened: '' });
+      clearForm();
+      save();
+      showToast('تمت إضافة الجروب ✅');
+    }
+
+    function editGroup(id) {
+      const g = groups.find(item => item.id === id);
+      if (!g) return;
+      editingId = id;
+      document.getElementById('groupName').value = g.name;
+      document.getElementById('groupUrl').value = g.url;
+      document.getElementById('groupCat').value = g.cat;
+      document.getElementById('groupNote').value = g.note || '';
+      document.getElementById('groupInvite').value = g.invite || '';
+      document.getElementById('saveBtn').textContent = '💾 حفظ التعديل';
+      document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cancelEdit() {
+      editingId = null;
+      clearForm();
+      document.getElementById('saveBtn').textContent = '➕ إضافة الجروب';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+    }
+
+    function clearForm() {
+      document.getElementById('groupName').value = '';
+      document.getElementById('groupUrl').value = '';
+      document.getElementById('groupNote').value = '';
+      document.getElementById('groupInvite').value = '';
+    }
+
+    function openGroupAutoCount(id) {
+      const g = groups.find(item => item.id === id);
+      if (!g) return;
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+      g.countDate = todayKey();
+      g.count = (g.count || 0) + 1;
+      g.lastOpened = `${todayKey()} • ${timeStr}`;
+      save();
+      window.open(g.url, '_blank', 'noopener');
+      showToast(`تم الفتح — العداد الآن: ${g.count}`);
+    }
+
+    function changeCount(id, delta) {
+      const g = groups.find(item => item.id === id);
+      if (!g) return;
+      g.countDate = todayKey();
+      g.count = Math.max(0, (g.count || 0) + delta);
+      save();
+    }
+
+    function resetAllCounts() {
+      if (!groups.length || !confirm('تصفير عداد اليوم لكل الجروبات؟')) return;
+      const today = todayKey();
+      groups = groups.map(g => ({ ...g, count: 0, countDate: today }));
+      save();
+      showToast('تم تصفير العدادات');
+    }
+
+    function deleteGroup(id) {
+      if (!confirm('حذف هذا الجروب؟')) return;
+      if (editingId === id) cancelEdit();
+      groups = groups.filter(g => g.id !== id);
+      save();
+      showToast('تم الحذف');
+    }
+
+    function copyText(text, msg) {
+      navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => prompt('انسخ يدوياً:', text));
+    }
+
+    function copyInvite(id) {
+      const g = groups.find(item => item.id === id);
+      if (!g) return;
+      copyText(g.invite || `انضم إلينا في جروب "${g.name}":\n${g.url}`, 'تم نسخ الدعوة 📋');
+    }
+
+    function copyUrl(id) {
+      const g = groups.find(item => item.id === id);
+      if (!g) return;
+      copyText(g.url, 'تم نسخ الرابط 🔗');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function catClass(cat) {
+      return 'cat-' + String(cat || 'عام').replace(/\s+/g, '-');
+    }
+
+    function renderGroups() {
+      const listEl = document.getElementById('groupsList');
+      const search = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filterCat = document.getElementById('filterCat').value;
+      const filterStatus = document.getElementById('filterStatus').value;
+      const sortBy = document.getElementById('sortBy').value;
+      const today = todayKey();
+
+      let filtered = groups.filter(g => {
+        const matchText = g.name.toLowerCase().includes(search) || (g.note || '').toLowerCase().includes(search);
+        const matchCat = filterCat === 'الكل' || g.cat === filterCat;
+        const doneToday = g.countDate === today && (g.count || 0) > 0;
+        const matchStatus = filterStatus === 'الكل' || (filterStatus === 'done' && doneToday) || (filterStatus === 'pending' && !doneToday);
+        return matchText && matchCat && matchStatus;
+      });
+
+      if (sortBy === 'least_today') filtered.sort((a, b) => (a.count || 0) - (b.count || 0));
+      else if (sortBy === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+
+      const totalToday = groups.reduce((sum, g) => sum + (g.countDate === today ? (g.count || 0) : 0), 0);
+      const openedToday = groups.filter(g => g.countDate === today && (g.count || 0) > 0).length;
+
+      document.getElementById('countBadge').textContent = `${groups.length} جروب`;
+      document.getElementById('totalTodayBadge').textContent = `إجمالي اليوم: ${totalToday}`;
+      document.getElementById('openedTodayBadge').textContent = `تم فتحه: ${openedToday}`;
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty">لا توجد جروبات مطابقة حالياً.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(g => {
+        const doneToday = g.countDate === today && (g.count || 0) > 0;
+        return `
+          <div class="group-card ${catClass(g.cat)}">
+            <div class="group-top">
+              <h3 class="group-title">${escapeHtml(g.name)}</h3>
+              <div class="tags">
+                <span class="status-tag ${doneToday ? 'status-done' : 'status-pending'}">
+                  ${doneToday ? 'تم الفتح اليوم' : 'لم يُفتح'}
+                </span>
+                <span class="cat-tag">${escapeHtml(g.cat)}</span>
+              </div>
+            </div>
+            <div class="group-url" title="${escapeHtml(g.url)}">${escapeHtml(g.url)}</div>
+            ${g.note ? `<div class="group-note">📝 ${escapeHtml(g.note)}</div>` : ''}
+            <div class="counter-row">
+              <div>
+                <strong>العداد: ${g.count || 0}</strong>
+                ${g.lastOpened ? `<div class="meta-time">آخر فتح: ${escapeHtml(g.lastOpened)}</div>` : ''}
+              </div>
+              <div class="counter-controls">
+                <button class="btn-light" onclick="changeCount(${g.id}, -1)">-</button>
+                <button class="btn-primary" onclick="changeCount(${g.id}, 1)">+</button>
+              </div>
+            </div>
+            <div class="card-buttons">
+              <button class="btn-primary" onclick="openGroupAutoCount(${g.id})">🚀 فتح وزيادة</button>
+              <button class="btn-success" onclick="copyInvite(${g.id})">نسخ دعوة</button>
+              <button class="btn-light" style="flex:0 0 auto;" onclick="copyUrl(${g.id})" title="نسخ الرابط">🔗</button>
+              <button class="btn-light" style="flex:0 0 auto;" onclick="editGroup(${g.id})" title="تعديل">✏️</button>
+              <button class="btn-danger" style="flex:0 0 auto;" onclick="deleteGroup(${g.id})" title="حذف">🗑️</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(groups, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'mina-makram-groups.json';
+      a.click();
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (Array.isArray(data)) {
+            const today = todayKey();
+            groups = data.map(g => ({ ...g, count: g.countDate === today ? (g.count || 0) : 0, countDate: today }));
+            save();
+            showToast('تم الاستيراد بنجاح ✅');
+          } else showToast('ملف غير صالح');
+        } catch { showToast('تعذر قراءة الملف'); }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    initLock();
+  </script>
+</body>
+</html>

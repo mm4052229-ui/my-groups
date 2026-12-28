@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدير روابط الجروبات</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #1877f2;
+      --primary-hover: #145dbf;
+      --danger: #e53935;
+      --success: #2e7d32;
+      --warning: #ed6c02;
+      --text: #1c1e21;
+      --muted: #65676b;
+      --border: #dde2e7;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
+    .container { max-width: 960px; margin: 0 auto; }
+    h1 { font-size: 1.35rem; margin: 0 0 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge { font-size: 0.85rem; background: #e7f3ff; color: var(--primary); padding: 4px 10px; border-radius: 999px; }
+    .badge-green { background: #e8f5e9; color: var(--success); }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    textarea { resize: vertical; min-height: 58px; grid-column: 1 / -1; }
+    .actions-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      align-items: center;
+    }
+    button, .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-warning { background: #fff4e5; color: var(--warning); }
+    .btn-danger { background: #fdecea; color: var(--danger); }
+    .btn-light { background: #edf0f4; color: var(--text); }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .toolbar input { flex: 1; min-width: 180px; }
+    .toolbar select { width: auto; min-width: 140px; }
+
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 12px;
+    }
+    .group-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    }
+    .group-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .group-title { font-weight: 700; font-size: 1rem; margin: 0; word-break: break-word; }
+    .cat-tag {
+      font-size: 0.75rem;
+      background: #f0f2f5;
+      color: var(--muted);
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .group-url {
+      font-size: 0.78rem;
+      color: var(--muted);
+      direction: ltr;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .counter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8f9fa;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+    .counter-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .counter-controls button {
+      padding: 4px 10px;
+      font-size: 0.9rem;
+      border-radius: 6px;
+    }
+    .card-buttons {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .card-buttons .btn, .card-buttons button { flex: 1; padding: 8px 9px; font-size: 0.85rem; }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 12px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1c1e21;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      display: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>
+      <span>📂 مدير روابط الجروبات</span>
+      <div class="badges">
+        <span class="badge" id="countBadge">0 جروب</span>
+        <span class="badge badge-green" id="totalTodayBadge">اليوم: 0</span>
+      </div>
+    </h1>
+
+    <div class="panel">
+      <div class="form-grid">
+        <input type="text" id="groupName" placeholder="اسم الجروب (مثال: بيع وشراء بني مزار)" />
+        <input type="url" id="groupUrl" placeholder="رابط الجروب (https://facebook.com/groups/...)" />
+        <select id="groupCat">
+          <option value="عام">عام</option>
+          <option value="بيع وشراء">بيع وشراء</option>
+          <option value="أخبار ومحليات">أخبار ومحليات</option>
+          <option value="مجتمع">مجتمع</option>
+          <option value="عمل ومتاجر">عمل ومتاجر</option>
+        </select>
+        <textarea id="groupInvite" placeholder="رسالة دعوة جاهزة لهذا الجروب (اختياري) - مثال: يشرفنا انضمامكم لجروبنا الجديد من هنا: ..."></textarea>
+      </div>
+      <div class="actions-row">
+        <button class="btn-primary" id="saveBtn" onclick="addOrUpdateGroup()">➕ إضافة الجروب</button>
+        <button class="btn-light" id="cancelEditBtn" style="display:none;" onclick="cancelEdit()">إلغاء التعديل</button>
+        <button class="btn-warning" onclick="resetAllCounts()">🔄 تصفير عداد اليوم</button>
+        <button class="btn-light" onclick="exportData()">⬇️ تصدير نسخة</button>
+        <label class="btn btn-light" style="margin:0;">
+          ⬆️ استيراد نسخة
+          <input type="file" accept=".json" onchange="importData(event)" style="display:none;" />
+        </label>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" id="searchInput" placeholder="ابحث باسم الجروب..." oninput="renderGroups()" />
+      <select id="filterCat" onchange="renderGroups()">
+        <option value="الكل">كل التصنيفات</option>
+        <option value="عام">عام</option>
+        <option value="بيع وشراء">بيع وشراء</option>
+        <option value="أخبار ومحليات">أخبار ومحليات</option>
+        <option value="مجتمع">مجتمع</option>
+        <option value="عمل ومتاجر">عمل ومتاجر</option>
+      </select>
+    </div>
+
+    <div id="groupsList" class="groups-grid"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'saved_fb_groups_v1';
+    let groups = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let editingId = null;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2200);
+    }
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(groups));
+      renderGroups();
+    }
+
+    function normalizeUrl(url) {
+      url = url.trim();
+      if (!url) return '';
+      if (!/^https?:\/\//i.test(url)) return 'https://' + url;
+      return url;
+    }
+
+    function addOrUpdateGroup() {
+      const name = document.getElementById('groupName').value.trim();
+      const url = normalizeUrl(document.getElementById('groupUrl').value);
+      const cat = document.getElementById('groupCat').value;
+      const invite = document.getElementById('groupInvite').value.trim();
+
+      if (!name || !url) {
+        showToast('اكتب اسم الجروب والرابط الأول');
+        return;
+      }
+
+      if (editingId !== null) {
+        const idx = groups.findIndex(g => g.id === editingId);
+        if (idx !== -1) {
+          groups[idx] = { ...groups[idx], name, url, cat, invite };
+        }
+        cancelEdit();
+        save();
+        showToast('تم تعديل الجروب ✅');
+        return;
+      }
+
+      groups.unshift({ id: Date.now(), name, url, cat, invite, count: 0 });
+      clearForm();
+      save();
+      showToast('تمت إضافة الجروب بنجاح ✅');
+    }
+
+    function editGroup(id) {
+      const g = groups.find(item => item.id === id);
+      if (!g) return;
+      editingId = id;
+      document.getElementById('groupName').value = g.name;
+      document.getElementById('groupUrl').value = g.url;
+      document.getElementById('groupCat').value = g.cat;
+      document.getElementById('groupInvite').value = g.invite || '';
+      document.getElementById('saveBtn').textContent = '💾 حفظ التعديل';
+      document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cancelEdit() {
+      editingId = null;
+      clearForm();
+      document.getElementById('saveBtn').textContent = '➕ إضافة الجروب';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+    }
+
+    function clearForm() {
+      document.getElementById('groupName').value = '';
+      document.getElementById('groupUrl').value = '';
+      document.getElementById('groupInvite').value = '';
+    }
+
+    function changeCount(id, delta) {
+      const g = groups.find(item => item.id === id);
+      if (!g) return;
+      g.count = Math.max(0, (g.count || 0) + delta);
+      save();
+    }
+
+    function resetAllCounts() {
+      if (!groups.length) return;
+      if (!confirm('تصفير عداد اليوم لكل الجروبات؟')) return;
+      groups = groups.map(g => ({ ...g, count: 0 }));
+      save();
+      showToast('تم تصفير العدادات');
+    }
+
+    function deleteGroup(id) {
+      if (!confirm('متأكد إنك عايز تحذف الجروب ده؟')) return;
+      if (editingId === id) cancelEdit();
+      groups = groups.filter(g => g.id !== id);
+      save();
+      showToast('تم الحذف');
+    }
+
+    function copyInvite(id) {
+      const g = groups.find(item => item.id === id);
+      if (!g) return;
+      const text = g.invite ? g.invite : `انضم إلينا في جروب "${g.name}":\n${g.url}`;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('تم نسخ الدعوة 📋');
+      }).catch(() => {
+        prompt('انسخ النص يدوياً:', text);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function renderGroups() {
+      const listEl = document.getElementById('groupsList');
+      const search = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filterCat = document.getElementById('filterCat').value;
+
+      const filtered = groups.filter(g => {
+        const matchName = g.name.toLowerCase().includes(search);
+        const matchCat = filterCat === 'الكل' || g.cat === filterCat;
+        return matchName && matchCat;
+      });
+
+      const totalToday = groups.reduce((sum, g) => sum + (g.count || 0), 0);
+      document.getElementById('countBadge').textContent = `${groups.length} جروب`;
+      document.getElementById('totalTodayBadge').textContent = `اليوم: ${totalToday}`;
+
+      if (filtered.length === 0) {
+        listEl.className = '';
+        listEl.innerHTML = `<div class="empty">لا توجد جروبات مضافة بعد. ضيف أول جروب من الأعلى وهيظهر هنا فوراً.</div>`;
+        return;
+      }
+
+      listEl.className = 'groups-grid';
+      listEl.innerHTML = filtered.map(g => `
+        <div class="group-card">
+          <div class="group-top">
+            <h3 class="group-title">${escapeHtml(g.name)}</h3>
+            <span class="cat-tag">${escapeHtml(g.cat)}</span>
+          </div>
+          <div class="group-url" title="${escapeHtml(g.url)}">${escapeHtml(g.url)}</div>
+          <div class="counter-row">
+            <span>دعوات / بوستات اليوم: <strong>${g.count || 0}</strong></span>
+            <div class="counter-controls">
+              <button class="btn-light" onclick="changeCount(${g.id}, -1)">-</button>
+              <button class="btn-primary" onclick="changeCount(${g.id}, 1)">+</button>
+            </div>
+          </div>
+          <div class="card-buttons">
+            <a class="btn btn-primary" href="${escapeHtml(g.url)}" target="_blank" rel="noopener">فتح الجروب</a>
+            <button class="btn-success" onclick="copyInvite(${g.id})">نسخ دعوة</button>
+            <button class="btn-light" style="flex:0 0 auto;" onclick="editGroup(${g.id})" title="تعديل">✏️</button>
+            <button class="btn-danger" style="flex:0 0 auto;" onclick="deleteGroup(${g.id})" title="حذف">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(groups, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'my-groups-backup.json';
+      a.click();
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (Array.isArray(data)) {
+            groups = data.map(g => ({ ...g, count: g.count || 0 }));
+            save();
+            showToast('تم استيراد الجروبات بنجاح ✅');
+          } else {
+            showToast('ملف غير صالح');
+          }
+        } catch {
+          showToast('تعذر قراءة الملف');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    renderGroups();
+  </script>
+</body>
+</html>
